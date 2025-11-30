@@ -1,0 +1,60 @@
+.starability-float {
+  display: inline-block;
+  font-size: 2rem;
+  direction: rtl;
+  unicode-bidi: bidi-override;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+
+.starability-float input[type="radio"] {
+  display: none;
+}
+
+.starability-float label {
+  cursor: pointer;
+  float: right;
+  padding: 0 0.1em;
+  position: relative;
+  width: 2rem;
+  height: 2rem;
+  background: url('data:image/svg+xml;utf8,<svg fill="%23ccc" height="32" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>') no-repeat center;
+  background-size: contain;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* Hover effect: star floats up and turns gold */
+.starability-float label:hover,
+.starability-float label:hover ~ label {
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%23fc0" height="32" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>');
+  transform: translateY(-5px);
+}
+
+/* Checked stars gold and floating */
+.starability-float input[type="radio"]:checked ~ label,
+.starability-float input[type="radio"]:checked ~ label ~ label {
+  background-image: url('data:image/svg+xml;utf8,<svg fill="%23fc0" height="32" viewBox="0 0 24 24" width="32" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>');
+  transform: translateY(-5px);
+}
+.starability-result {
+  display: inline-block;
+  font-size: 0; /* hide text for visual-only */
+  position: relative;
+  width: 10rem; /* adjust based on total stars */
+  height: 2rem;
+  background: url('data:image/svg+xml;utf8,<svg fill="%23ccc" height="32" width="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>') repeat-x;
+  background-size: 2rem 2rem;
+}
+
+.starability-result::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: url('data:image/svg+xml;utf8,<svg fill="%23fc0" height="32" width="32" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>') repeat-x;
+  background-size: 2rem 2rem;
+  width: calc(var(--rating) * 20%);
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}

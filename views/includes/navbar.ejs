@@ -1,0 +1,74 @@
+<style>
+  .custom-search-bar {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    padding: 5px 10px;
+    background-color: white;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+    max-width: 350px;
+    width: 100%;
+  }
+
+  .custom-search-bar input {
+    border: none;
+    outline: none;
+    box-shadow: none;
+    padding-left: 10px;
+    font-size: 0.9rem;
+    flex: 1;
+  }
+
+  .custom-search-bar input::placeholder {
+    color: #888;
+  }
+
+  .custom-search-bar button {
+    background-color: #ff385c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .custom-search-bar button:hover {
+    background-color: #e0314d;
+  }
+</style>
+
+<nav class="navbar navbar-expand-md bg-body-light border-bottom sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/listings"><i class="fa-solid fa-compass"></i></a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav">
+        <a class="nav-link" href="/listings">Explore</a>
+      </div>
+     <!-- Stylish Custom Search Bar -->
+     <form class="custom-search-bar mx-auto" role="search" action="/search" method="GET">
+  <input class="form-control" type="search" name="q" placeholder="Search listings..." aria-label="Search">
+  <button class="btn" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+    </form>
+
+      <div class="navbar-nav ms-auto">
+        <a class="nav-link" href="/listings/new">Add new Listing</a>
+        <% if(!currUser){ %>
+          <a class="nav-link" href="/signup"><b>Sign up</b></a>
+          <a class="nav-link" href="/login"><b>Log in</b></a>
+        <% } %>
+        <% if(currUser){ %>
+          <a class="nav-link" href="/logout"><b>Log out</b></a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
